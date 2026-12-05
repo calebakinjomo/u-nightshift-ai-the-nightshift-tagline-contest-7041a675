@@ -112,6 +112,9 @@ function score(candidate: string, inputWords: Set<string>): number {
 
   // (2) Concrete, checkable claim: a counting/measuring verb + "every"/"each".
   if (/\b(counts|measures|tracks|tallies)\b/.test(lower)) s += 15;
+  // "counts" is the most concrete, auditable verb of the four: a count can be
+  // re-run and checked against the chain, so prefer it over the vaguer ones.
+  if (/\bcounts\b/.test(lower)) s += 3;
   if (/\b(every|each)\b/.test(lower)) s += 10;
 
   // (3) Honesty angle: correction published in public.
